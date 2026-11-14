@@ -2,12 +2,13 @@ const startBtn = document.getElementById('start-btn');
 const submitBtn = document.getElementById('submit-btn');
 const endBtn = document.getElementById('reveal-btn');
 const restartBtn = document.getElementById('restart-btn');
-const testQuestion = document.getElementsByClassName('question');
-const answerA = document.getElementsByClassName('A');
-const answerB = document.getElementsByClassName('B');
-const answerC = document.getElementsByClassName('C');
-const answerD = document.getElementsByClassName('D');
-const answerE = document.getElementsByClassName('E');
+const testQuestion = document.getElementById('question');
+const answerA = document.getElementById('answerA');
+const answerB = document.getElementById('answerB');
+const answerC = document.getElementById('answerC');
+const answerD = document.getElementById('answerD');
+const answerE = document.getElementById('answerE');
+const answerForm = document.getElementById('answers');
 const submit = document.getElementsByClassName('submission');
 const winningShip = document.getElementById('winning-ship');
 const quiz = document.getElementById('quiz');
@@ -27,7 +28,7 @@ const ships = {
         image: '/assets/images/Forrestal result.jpg',
         score: 0,
         name: "USS Forrestal",
-        description: "A Forrestal-class aircraft carrier who, being built in 1955, has all the age and experience you could ever want in a partner. Weighing over 60,000 tons and over 1,000 feet long, there is plenty of this American beast to go around. At 33 knots, she's a speedy ship, and her huge 'hangars' are perfect for all your personal and familial needs. Her large aircraft complement means she will love to start a fight, even if she can't necessarily finish it. Just don't take too many pictures from the wrong angle, or she might get a little self-conscious."
+        description: "answer Forrestal-class aircraft carrier who, being built in 1955, has all the age and experience you could ever want in a partner. Weighing over 60,000 tons and over 1,000 feet long, there is plenty of this American beast to go around. At 33 knots, she's a speedy ship, and her huge 'hangars' are perfect for all your personal and familial needs. Her large aircraft complement means she will love to start a fight, even if she can't necessarily finish it. Just don't take too many pictures from the wrong angle, or she might get a little self-conscious."
     },
     kiev: {
         id: 'kiev',
@@ -196,16 +197,33 @@ const ships = {
         score: 0,
         name: 'IRIS Alvand',
         description: "One of the four Alvand-class frigates of the Iranian Navy, IRIS Alvand isn't one to be making a scene. At 1,100 tons and 310 feet long, she's itty bitty, and her personality also isn't one that will grab your attention at first sight. She'll happily talk for hours about her niche interests, although she'll deny it if you bring it up in a large group. With a speed of up to 39 knots, but more commonly cruising around at 17, she's also a bit of a  contradiction, either wanting everything done now or happily spending hours at home, quietly watching the world move around her. Built in 1971, she's a perfect balance of experience and youth, and her home waters of the Persian Gulf has shown her plenty of excitement. Buckle up, though, since Fate might have more serious plans for her."
+    },
+    invincible: {
+        id: 'invincible',
+        image: '/assets/images/Invincible result.jpg',
+        score: 0,
+        name: 'HMS Invincible',
+        description: "The first of the Invincible-class carriers of the Royal Navy,"
+    },
+    sheffield: {
+        id: 'sheffield',
+        image: '/assets/images/Sheffield result.jpg',
+        score: 0,
+        name: 'HMS Sheffield',
+        description: "One of the many Type 42 (or Sheffield) class guided missile destroyers,"
     }
 }
 let answeredQuestions = [];
 const submitAnswer = () => {
     let choice = document.querySelector('input[name="answer"]:checked');
-    answeredQuestions.push({
+/*    answeredQuestions.push({
         questionId: questions[currentQuestion].id,
         answers: questions[currentQuestion].answers
-    })
+    }) */
+    answerForm.reset();
+    getQuestion();
 }
+
 const questions = [
     {
         id: 'height',
@@ -280,6 +298,7 @@ const questions = [
             {text: 'Zero, thank you very much', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}]},
             {text: 'Just one', scores: [{shipId: ships.kara.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.knox.id, amount: 1}]},
             {text: "2-4 isn't too many", scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
+            {text: "I'd like my own family football team, if you don't mind", scores: []},
             {text: '"God wants us to repopulate the Earth" number of kids', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}]}
         ]
     },
@@ -290,7 +309,8 @@ const questions = [
             {text: 'A burger joint', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.knox.id, amount: 1}]},
             {text: 'A sushi bar', scores: [{shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}]},
             {text: 'Authentic Ukranian restaurant', scores: [{shipId: ships.kiev.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.osa.id, amount: 1}]},
-            {text: 'Mediterranean cuisine', scores: [{shipId: ships.alvand.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]}
+            {text: 'Mediterranean cuisine', scores: [{shipId: ships.alvand.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
+            {text: 'A seafood restaurant', scores: []}
         ]
     },
     {
@@ -311,16 +331,27 @@ const startQuiz = () => {
     quiz.classList.remove('hidden');
 }
 
-const getQuestion = () => {  // Not sure if this needs to be alone or combined with response checks
+const getQuestion = () => {
     for (let i in questions) {
-        answeredQuestions.push(currentQuestion);
-        currentQuestion += 1;
+     // Not sure if this needs to be alone or combined with response checks
         if (answeredQuestions.length === questions.length) {
             endQuiz();
         }
+        testQuestion.textContent = questions[i].text;
+        answerA.textContent = questions[i].answers[0].text;
+        answerB.textContent = questions[i].answers[1].text;
+        answerC.textContent = questions[i].answers[2].text;
+        answerD.textContent = questions[i].answers[3].text;
+        answerE.textContent = questions[i].answers[4].text;
+        console.log(answeredQuestions);
+        currentQuestion += 1;
+        answeredQuestions.push({
+            questionId: questions[currentQuestion].id,
+            answers: questions[currentQuestion].answers
+        })
     }
-
 }
+
 const result = answeredQuestions.reduce((acc, answeredQuestions) => {
     answeredQuestions.answers.scores.forEach(score => {
         if (!acc[score.shipId]) {
