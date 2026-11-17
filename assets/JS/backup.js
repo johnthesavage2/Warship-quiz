@@ -317,8 +317,8 @@ const checkAnswer = (ships) => { // goes through each question and awards points
             shipScores[22].score += 1;
         }
     }
-    /* answeredQuestions.push(currentQuestion);
-    currentQuestion += 1;
+    /* answeredQuestions.push(i);
+    i += 1;
     if (answeredQuestions.length === questions.length) {
         endQuiz();
         quiz.classList.add('hidden');

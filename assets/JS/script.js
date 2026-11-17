@@ -13,7 +13,7 @@ const submit = document.getElementsByClassName('submission');
 const winningShip = document.getElementById('winning-ship');
 const quiz = document.getElementById('quiz');
 const quizContainer = document.getElementById('quiz-container');
-let currentQuestion = 0;
+let i = 0;
 let choice = '';
 const ships = {
     nimitz: {
@@ -211,17 +211,14 @@ const ships = {
         score: 0,
         name: 'HMS Sheffield',
         description: "One of the many Type 42 (or Sheffield) class guided missile destroyers, HMS Sheffield is a small yet tough fighter. Displacing only 3,600 tons and only 110 feet long, no one would say she's imposing, but her Sea Dart missile system is the best the British could get in the Falklands War. She has a reserved personality, and while she could be overcome, be certain that she'll put up a fight. Built in 1975, she's a little on the young side, if that's not a problem for you, and possesses a simple yet striking beauty. At 30 knots, she's looking for balance in living life, chasing her goals yet stopping to appreciate the moment, and her helicopter hangar shows she's ready for at least a small family. Just don't get her near any fires, and beware that she's deathly afraid of flying fish (for some reason!?)"
+    },
+    churchill: {
+        id: 'churchill',
+        image: '/assets/images/Churchill result.jpg',
+        score: 0,
+        name: 'HMS Courageous',
+        description: ""
     }
-}
-let answeredQuestions = [];
-const submitAnswer = () => {
-    let choice = document.querySelector('input[name="answer"]:checked');
-/*    answeredQuestions.push({
-        questionId: questions[currentQuestion].id,
-        answers: questions[currentQuestion].answers
-    }) */
-    answerForm.reset();
-    getQuestion();
 }
 
 const questions = [
@@ -232,7 +229,7 @@ const questions = [
             {text: 'Reach for the sky!', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}]},
             {text: "They're on top shelf duty", scores: [{shipId: ships.kiev.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
             {text: 'About the same height', scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}]},
-            {text: 'Short king/ queen/ non-binary royalty FTW!', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
+            {text: 'Short king/ queen/ non-binary royalty FTW!', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: "I'm Snow White and they're the (one?) dwarf", scores: [{shipId: ships.osa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}]}
         ]
     },
@@ -242,7 +239,7 @@ const questions = [
         answers: [
             {text: 'A twig', scores: [{shipId: ships.osa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}]},
             {text: 'A large branch?', scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
-            {text: 'What about average?', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.han.id, amount: 1}]},
+            {text: 'What about average?', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: 'THICK THIGHS (OR CHESTS) SAVE LIVES!', scores: [{shipId: ships.kiev.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
             {text: 'Please... I want you to crush me', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}]}
         ]
@@ -252,7 +249,7 @@ const questions = [
         text: 'How old would you want your partner to be, relative to yourself?',
         answers: [
             {text: '#GraveRobber', scores: [{shipId: ships.iowa.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}]},
-            {text: '*ack* Um, Mommy? Sorry, Mommy?', scores: [{shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}]},
+            {text: '*ack* Um, Mommy? Sorry, Mommy?', scores: [{shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: 'Literally born on the same day as me', scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
             {text: '"Find me in the mountains, cause Im a cougar"', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: "Why shouldn't I rob the cradle?", scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]}
@@ -264,7 +261,7 @@ const questions = [
         answers: [
             {text: "The party don't start 'till they walk in", scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}]},
             {text: 'Designated Hype Man', scores: [{shipId: ships.forrestal.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}]},
-            {text: 'Being the center of attention... every now and again', scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
+            {text: 'Being the center of attention... every now and again', scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: "Good at conversations and friendly, but doesn't draw a scene", scores: [{shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1},]},
             {text: 'The quiet one in the corner, plotting their escape', scores: [{shipId: ships.haruna.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.knox.id, amount: 1}]}
         ]
@@ -277,7 +274,7 @@ const questions = [
             {text: 'Slaps their ass back, then squares up', scores: [{shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}]},
             {text: 'Throws them a dirty look; "What the hell, dude?"', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: '"Are you ok? Lets get out of here."', scores: [{shipId: ships.forrestal.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
-            {text: 'Follows them, finds their car, slashes their tires', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.han.id, amount: 1}]}
+            {text: 'Follows them, finds their car, slashes their tires', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]}
         ]
     },
     {
@@ -285,7 +282,7 @@ const questions = [
         text: "How important is your partner's appearance for you?",
         answers: [
             {text: "If they're not a supermodel, I'm not interested", scores: [{shipId: ships.kara.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.la.id, amount: 1}]},
-            {text: 'I want my friends to be a *little* jealous', scores: [{shipId: ships.kirov.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}]},
+            {text: 'I want my friends to be a *little* jealous', scores: [{shipId: ships.kirov.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: "It's what's on the inside that matters", scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: "One man's trash is another man's treasure", scores: [{shipId: ships.forrestal.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
             {text: ';)', scores: [{shipId: ships.spruance.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]}
@@ -295,7 +292,7 @@ const questions = [
         id: 'kids',
         text: 'How many kids would you want with your partner?',
         answers: [
-            {text: 'Zero, thank you very much', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}]},
+            {text: 'Zero, thank you very much', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: 'Just one', scores: [{shipId: ships.kara.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1},]},
             {text: "2-4 isn't too many", scores: [{shipId: ships.kirov.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
             {text: "I'd like my own family football team, if you don't mind", scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
@@ -303,14 +300,14 @@ const questions = [
         ]
     },
     {
-        id: 'restaurant',
-        text: "You're going out to eat with your partner, and you get to choose. Which of these places are you going?",
+        id: 'travel',
+        text: "If you could go on a romantic getaway with your partner, to which of these locations would you want to go?",
         answers: [
-            {text: 'A burger joint', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.knox.id, amount: 1}]},
-            {text: 'A sushi bar', scores: [{shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}]},
-            {text: 'Authentic Ukranian restaurant', scores: [{shipId: ships.kiev.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.osa.id, amount: 1}]},
-            {text: 'Mediterranean cuisine', scores: [{shipId: ships.alvand.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
-            {text: 'A seafood restaurant', scores: [{shipId: ships.invincible.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]}
+            {text: 'New York City', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.knox.id, amount: 1}]},
+            {text: 'Tokyo', scores: [{shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}]},
+            {text: 'Kyiv', scores: [{shipId: ships.kiev.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.osa.id, amount: 1}]},
+            {text: 'Athens', scores: [{shipId: ships.alvand.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
+            {text: 'London', scores: [{shipId: ships.invincible.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]}
         ]
     },
     {
@@ -319,8 +316,8 @@ const questions = [
         answers: [
             {text: '#RiseAndGrind', scores: [{shipId: ships.alfa.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}]},
             {text: 'A real go-getter', scores: [{shipId: ships.forrestal.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]},
-            {text: 'Life is all about balance', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
-            {text: 'Takes a scenic detour now and again', scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
+            {text: 'Life is all about balance', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}]},
+            {text: 'Takes a scenic detour now and again', scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: '"Goals? What are those?"', scores: [{shipId: ships.yushio.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}]}
         ]
     }
@@ -333,6 +330,7 @@ const startQuiz = () => {
 
 const getQuestion = () => {
     for (let i in questions) {
+        console.log(i);
      // Not sure if this needs to be alone or combined with response checks
         if (answeredQuestions.length === questions.length) {
             endQuiz();
@@ -343,13 +341,23 @@ const getQuestion = () => {
         answerC.textContent = questions[i].answers[2].text;
         answerD.textContent = questions[i].answers[3].text;
         answerE.textContent = questions[i].answers[4].text;
-        console.log(answeredQuestions);
-        currentQuestion += 1;
-        answeredQuestions.push({
-            questionId: questions[currentQuestion].id,
-            answers: questions[currentQuestion].answers
-        })
+        // console.log(answeredQuestions);
+        /* answeredQuestions.push({
+            questionId: questions[i].id,
+            answers: questions[i].answers
+        }) */
     }
+}
+
+let answeredQuestions = [];
+const submitAnswer = () => {
+    let choice = document.querySelector('input[name="answer"]:checked');
+    answeredQuestions.push({
+        questionId: questions[i].id,
+        answers: questions[i].answers
+    }) 
+    answerForm.reset();
+    getQuestion();
 }
 
 const result = answeredQuestions.reduce((acc, answeredQuestions) => {
