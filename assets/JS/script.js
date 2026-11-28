@@ -379,7 +379,7 @@ let runnerUps = [];
 let winner = [];
 const determineWinner = () => { // creates new array with top 3 ships, then randomly chooses one as the winner
     const sortedShips = [ships];
-    sortedShips.sort((a, b) => a.score - b.score);
+    sortedShips.sort((a, b) => b.score - a.score);
     runnerUps = sortedShips.slice(0, 3);  
     // winner = runnerUps.slice(Math.floor(Math.random() * 3), ); // need an end value for the slice method
     const x = Math.floor(Math.random() * 3)
