@@ -387,14 +387,18 @@ const determineWinner = () => { // creates new array with top 3 ships, then rand
     console.log(sortedShips);
     runnerUps = sortedShips.slice(0, 3);
     if (runnerUps[0].score > runnerUps[1].score && runnerUps[0].score > runnerUps[2].score) {
-        return winner = runnerUps[0];
+        winner = runnerUps[0];
+    } else if (runnerUps[0].score === runnerUps[1].score || runnerUps[0].score === runnerUps[2].score) {
+        const tiedShips = runnerUps.filter(ship => ship.score === runnerUps[0].score);
+        console.log(tiedShips);
+        winner = tiedShips[Math.floor(Math.random() * tiedShips.length)];
     } else {
-        return winner = runnerUps[Math.floor(Math.random() * runnerUps.length)];
+        winner = runnerUps[Math.floor(Math.random() * runnerUps.length)];
     };
+    console.log(winner);
 }
 const showResult = () => {
-    console.log(winner);
-    return winner.map(ship => {
+    return winner(ship => {
         resultImage.src = ship.image;
         resultName.textContent = ship.name;
         resultDescription.textContent = ship.description;
