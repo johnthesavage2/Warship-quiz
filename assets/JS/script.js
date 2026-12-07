@@ -1,6 +1,6 @@
 const startBtn = document.getElementById('start-btn');
 const submitBtn = document.getElementById('submit-btn');
-const endBtn = document.getElementById('reveal-btn');
+const revealBtn = document.getElementById('reveal-btn');
 const restartBtn = document.getElementById('restart-btn');
 const testQuestion = document.getElementById('question');
 const answerA = document.getElementById('answerA');
@@ -216,8 +216,8 @@ const ships = {
         id: 'churchill',
         image: '/assets/images/Churchill result.jpg',
         score: 0,
-        name: 'HMS Courageous',
-        description: ""
+        name: 'HMS Conqueror',
+        description: "HMS Conqueror, the youngest of a long line of ships with that name, is a British Churchill-class submarine which has made quite the name for itself. Built in 1970, she's neither too young nor too old, and at 4,900 tons, she's a little on the bigger side for a submarine, though a little short at only 280 feet. She has quite the fetching design, unique from almost all other submarines in the world, although her speed of 28 knots is slow for a nuclear-powered sub, so she'll never be in a huge hurry. Her antiquated Mark VIII torpedoes of WW2 vintage are decent, and her more modern Tigerfish torpedoes might just fall out of their tubes, so don't expect her to be the most social person in the world. She is, however, the first nuclear-powered submarine to sink an enemy ship in combat, and once she opens up, will always mention that. So don't think she's toothless, because she definitely isn't!"
     }
 }
 
@@ -249,8 +249,8 @@ const questions = [
         text: 'How old would you want your partner to be, relative to yourself?',
         answers: [
             {text: '#GraveRobber', scores: [{shipId: ships.iowa.id, amount: 1}, {shipId: ships.forrestal.id, amount: 1}]},
-            {text: '*ack* Um, Mommy? Sorry, Mommy?', scores: [{shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
-            {text: 'Literally born on the same day as me', scores: [{shipId: ships.moskva.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
+            {text: '*ack* Um, Mommy? Sorry, Mommy?', scores: [{shipId: ships.kashin.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}]},
+            {text: 'Literally born on the same day as me', scores: [{shipId: ships.alfa.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]},
             {text: '"Find me in the mountains, cause Im a cougar"', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.la.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: "Why shouldn't I rob the cradle?", scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.kirov.id, amount: 1}, {shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}]}
         ]
@@ -329,63 +329,71 @@ const startQuiz = () => {
 }
 
 const getQuestion = () => {
-    for (let i in questions) {
-        console.log(i);
-     // Not sure if this needs to be alone or combined with response checks
-        if (answeredQuestions.length === questions.length) {
-            endQuiz();
-        }
-        testQuestion.textContent = questions[i].text;
-        answerA.textContent = questions[i].answers[0].text;
-        answerB.textContent = questions[i].answers[1].text;
-        answerC.textContent = questions[i].answers[2].text;
-        answerD.textContent = questions[i].answers[3].text;
-        answerE.textContent = questions[i].answers[4].text;
-        // console.log(answeredQuestions);
-        /* answeredQuestions.push({
-            questionId: questions[i].id,
-            answers: questions[i].answers
-        }) */
+    if (i >= questions.length) {
+        endQuiz();
+        return;
     }
+    console.log(answeredQuestions);
+    testQuestion.textContent = questions[i].text;
+    answerA.textContent = questions[i].answers[0].text;
+    answerB.textContent = questions[i].answers[1].text;
+    answerC.textContent = questions[i].answers[2].text;
+    answerD.textContent = questions[i].answers[3].text;
+    answerE.textContent = questions[i].answers[4].text;
 }
 
 let answeredQuestions = [];
 const submitAnswer = () => {
     let choice = document.querySelector('input[name="answer"]:checked');
-    answeredQuestions.push({
-        questionId: questions[i].id,
-        answers: questions[i].answers
-    }) 
-    answerForm.reset();
-    getQuestion();
+    if (choice) {
+        const answerIndex = choice.value.charCodeAt(0) - 'A'.charCodeAt(0);
+        console.log(choice);
+        answeredQuestions.push({
+            questionId: questions[i].id,
+            answers: questions[i].answers[answerIndex]
+        });
+        answerForm.reset();
+        i++;
+        getQuestion();
+    } else {
+        alert('Please select an answer before submitting.');
+    }
 }
-
-const result = answeredQuestions.reduce((acc, answeredQuestions) => {
-    answeredQuestions.answers.scores.forEach(score => {
-        if (!acc[score.shipId]) {
-            acc[score.shipId] = score.amount;
-        } else {
-            acc[score.shipId] += score.amount;
-        }
-    })
-}, 0)
+let resultsArray = [];
+const result = () => answeredQuestions.reduce((scores, answer) => {
+    answer.answers.scores.forEach(score => {
+        scores[score.shipId] = (scores[score.shipId] || 0) + score.amount;
+    });
+    resultsArray = Object.values(ships).map(ship => ({
+        shipId: ship.id,
+        score: scores[ship.id] || 0
+    }));    
+    resultsArray.forEach(result => {
+        ships[result.shipId].score = result.score;
+    });
+    return scores;
+}, {});
 
 const endQuiz = () => {
     quiz.classList.add('hidden');
     winningShip.classList.remove('hidden');
+    console.log(result());
     determineWinner();
 }
 let runnerUps = [];
 let winner = [];
 const determineWinner = () => { // creates new array with top 3 ships, then randomly chooses one as the winner
-    const sortedShips = [ships];
-    sortedShips.sort((a, b) => b.score - a.score);
-    runnerUps = sortedShips.slice(0, 3);  
-    // winner = runnerUps.slice(Math.floor(Math.random() * 3), ); // need an end value for the slice method
-    const x = Math.floor(Math.random() * 3)
-    winner = runnerUps.slice(x, x + 1)
+    const sortedShips = resultsArray.sort((a, b) => b.score - a.score);
+    console.log(sortedShips);
+    runnerUps = sortedShips.slice(0, 3);
+    if (runnerUps[0].score > runnerUps[1].score && runnerUps[0].score > runnerUps[2].score) {
+        return winner = runnerUps[0];
+    } else {
+        return winner = runnerUps[Math.floor(Math.random() * runnerUps.length)];
+    };
 }
 const showResult = () => {
+    console.log(winner);
     return winner.map(ship => {
         resultImage.src = ship.image;
         resultName.textContent = ship.name;
@@ -393,12 +401,22 @@ const showResult = () => {
     })
 }
 startBtn.addEventListener('click', () => {
+    i = 0;
+    answeredQuestions = [];
     startQuiz();
     getQuestion();
 });
-submitBtn.addEventListener('click', (submitAnswer));
-endBtn.addEventListener('click', () => {
+answerForm.addEventListener('submit', event => {
+    event.preventDefault();
+    submitAnswer();
+});
+revealBtn.addEventListener('click', () => {
     showResult();
-/*    revealBtn.classList.add('hidden');
-    restartBtn.classList.remove('hidden'); */  
+    revealBtn.classList.add('hidden');
+    restartBtn.classList.remove('hidden');
+})
+restartBtn.addEventListener('click', () => {
+    winningShip.classList.add('hidden');
+    quizContainer.classList.remove('hidden');
+    answeredQuestions = [];
 })

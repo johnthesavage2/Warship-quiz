@@ -416,3 +416,20 @@ let questions = [
         }
     }
 ]
+
+/* const result = () => answeredQuestions.reduce((scores, answer) => {
+    answer.answers.scores.forEach(score => {
+        scores[score.shipId] = (scores[score.shipId] || 0) + score.amount;
+    });
+    return scores;
+}, {}); */
+
+const result = () => {answeredQuestions.reduce((acc, answeredQuestions) => {
+    answeredQuestions.answers.scores.forEach(score => {
+        if (!acc[score.shipId]) {
+            acc[score.shipId] = score.amount;
+        } else {
+            acc[score.shipId] += score.amount;
+        }
+    })
+}, 0)}
