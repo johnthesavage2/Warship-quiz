@@ -13,9 +13,12 @@ const submit = document.getElementsByClassName('submission');
 const winningShip = document.getElementById('winning-ship');
 const quiz = document.getElementById('quiz');
 const quizContainer = document.getElementById('quiz-container');
+const resultImage = document.getElementById('result-image');
+const resultName = document.getElementById('result-name');
+const resultDescription = document.getElementById('result-description');
 let i = 0;
 let choice = '';
-const ships = {
+const ships = { // stores all data for ships, including name, image, and description if it wins the quiz
     nimitz: {
         id: 'nimitz',
         image: '/assets/images/Nimitz result.jpg',
@@ -328,7 +331,7 @@ const startQuiz = () => {
     quiz.classList.remove('hidden');
 }
 
-const getQuestion = () => {
+const getQuestion = () => { // grabs the question and responses and ends quiz if submitAnswer has looped through all questions
     if (i >= questions.length) {
         endQuiz();
         return;
@@ -343,7 +346,7 @@ const getQuestion = () => {
 }
 
 let answeredQuestions = [];
-const submitAnswer = () => {
+const submitAnswer = () => { // loops through the questions and pushes the question and answer to answeredQuestions array, then continues loop
     let choice = document.querySelector('input[name="answer"]:checked');
     if (choice) {
         const answerIndex = choice.value.charCodeAt(0) - 'A'.charCodeAt(0);
@@ -359,7 +362,7 @@ const submitAnswer = () => {
         alert('Please select an answer before submitting.');
     }
 }
-let resultsArray = [];
+let resultsArray = []; // accumulator that hold the scores for the ships, and then totals them to determine the scores
 const result = () => answeredQuestions.reduce((scores, answer) => {
     answer.answers.scores.forEach(score => {
         scores[score.shipId] = (scores[score.shipId] || 0) + score.amount;
@@ -382,29 +385,30 @@ const endQuiz = () => {
 }
 let runnerUps = [];
 let winner = [];
-const determineWinner = () => { // creates new array with top 3 ships, then randomly chooses one as the winner
-    const sortedShips = resultsArray.sort((a, b) => b.score - a.score);
+const determineWinner = () => { // creates new array with top 3 ships, then chooses one as the winner based on the scores of the 3 ships.
+    const sortedShips = resultsArray.sort((a, b) => b.score - a.score); // sorts resultsArray by descending score value, then separates top 3
     console.log(sortedShips);
     runnerUps = sortedShips.slice(0, 3);
-    if (runnerUps[0].score > runnerUps[1].score && runnerUps[0].score > runnerUps[2].score) {
+    if (runnerUps[0].score > runnerUps[1].score && runnerUps[0].score > runnerUps[2].score) { // first ship wins if higher than the other two
         winner = runnerUps[0];
-    } else if (runnerUps[0].score === runnerUps[1].score || runnerUps[0].score === runnerUps[2].score) {
+    } else if (runnerUps[0].score === runnerUps[1].score) { // randomly chooses between top two ships if they're tied
         const tiedShips = runnerUps.filter(ship => ship.score === runnerUps[0].score);
         console.log(tiedShips);
         winner = tiedShips[Math.floor(Math.random() * tiedShips.length)];
-    } else {
+    } else { // randomly chooses between all three if all three are tied
         winner = runnerUps[Math.floor(Math.random() * runnerUps.length)];
     };
     console.log(winner);
 }
-const showResult = () => {
-    return winner(ship => {
+const showResult = arr => { // creates the winner array and displays the winner's image, name, and description
+    arr = [winner];
+    return arr.map(ship => {  
         resultImage.src = ship.image;
         resultName.textContent = ship.name;
         resultDescription.textContent = ship.description;
     })
 }
-startBtn.addEventListener('click', () => {
+startBtn.addEventListener('click', () => { // starts the loop
     i = 0;
     answeredQuestions = [];
     startQuiz();
@@ -419,7 +423,7 @@ revealBtn.addEventListener('click', () => {
     revealBtn.classList.add('hidden');
     restartBtn.classList.remove('hidden');
 })
-restartBtn.addEventListener('click', () => {
+restartBtn.addEventListener('click', () => { // resets the quiz and empties the answeredQuestions array
     winningShip.classList.add('hidden');
     quizContainer.classList.remove('hidden');
     answeredQuestions = [];
