@@ -31,55 +31,55 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Forrestal result.jpg',
         score: 0,
         name: "USS Forrestal",
-        description: "answer Forrestal-class aircraft carrier who, being built in 1955, has all the age and experience you could ever want in a partner. Weighing over 60,000 tons and over 1,000 feet long, there is plenty of this American beast to go around. At 33 knots, she's a speedy ship, and her huge 'hangars' are perfect for all your personal and familial needs. Her large aircraft complement means she will love to start a fight, even if she can't necessarily finish it. Just don't take too many pictures from the wrong angle, or she might get a little self-conscious."
+        description: "A Forrestal-class aircraft carrier who, being built in 1955, has all the age and experience you could ever want in a partner. Weighing over 60,000 tons and over 1,000 feet long, there is plenty of this American beast to go around. At 33 knots, she's a speedy ship, and her huge 'hangars' are perfect for all your personal and familial needs. Her large aircraft complement means she will love to start a fight, even if she can't necessarily finish it. Just don't take too many pictures from the wrong angle, or she might get a little self-conscious."
     },
     kiev: {
         id: 'kiev',
         image: '/assets/images/Kiev result.jpg',
         score: 0,
-        name: 'TAVKR Kiev',
+        name: 'VMF Kiev',
         description: "The first Kiev-class aircraft carrier, although she and her Russian friends will tell you she's a 'large aviation cruiser' (sure, whatever). Equipped with helicopters and light aircraft, she's great at digging up the tea on others, and she has plenty of ways to defend herself if that gets her into trouble. Built in 1975, she's a young and energetic ship, even if her modest aircraft means she won't easily engage in a fight. She can hold up to 30 aircraft, making her ideal to start your own little traditional Russian family. At 45,000 tons and 900 feet long, she's perfect for someone who wants a little more to hold onto, and her speed of 32 knots means she can both get shit done while also enjoying the little things in life."
     },
     moskva: {
         id: 'moskva',
         image: '/assets/images/Moskva result.jpg',
         score: 0,
-        name: 'PKR Moskva',
+        name: 'VMF Moskva',
         description: "A Moskva-class helicopter carrier that might get overlooked among the 'big' and 'important' supercarriers, but she's got a lot of heart. At *only* 12,000 tons and about 600 feet long, there's not too much to her, but being built in 1967, she has plenty of life experience with which to guide your relationship. She might not look the part of a dashing Russian actress, but her hanger space would be great to start a small family. Not really built for fighting, either to start or end a conflict, and with a respectable if slower speed of 28 knots, she's perfect if you're looing for a quiet life with a partner who will always be there for you, even if she is never the life of the party. Be careful though, she's liable to fall over without warning, so always be on your guard!"
     },
     kirov: {
         id: 'kirov',
         image: '/assets/images/Kirov result.jpg',
         score: 0,
-        name: 'TARKR Kirov',
+        name: 'VMF Kirov',
         description: "The mighty Kirov! Lead ship of the Kirov-class large missile cruisers, she is the largest surface combatant built since WW2. Weighing in at a whopping 24,000 tons, and over 800 feet long, this Soviet monster is a big ship who knows how to get things going. With 20 long-range anti-ship missiles, and a range of self-defense weapons, she can start and end anything she wants, looking both dangerous and classy at the same time. First built in 1980, she's a newcomer to the dating scene, but her hull-mounter hanger can fit plenty of 'kids' and her speed of 32 knots means she can quickly duck and cover if things get a little too spicy. But it's Kirov. She loves it when it's spicy."
     },
     slava: {
         id: 'slava',
         image: '/assets/images/Slava result.jpg',
         score: 0,
-        name: 'RKR Slava',
+        name: 'VMF Slava',
         description: "The first Slava-class missile cruiser, and coming in at 9,300 tons, she's a little thicc compared to most of the other ships around, but is always in her big sibling Kirov's shadow. And no, she isn't self-conscious about it, thank you very much. Her 16 Sandbox anti-ship missile launchers really aren't easy on the eyes, but she's determined to prove that she can get a party started just as well as her big sibling. And with an array of defensive weapons and a 32 knot speed, this Soviet dark horse can also resolve sticky situations if the need arises. Built in 1982, it'd be hard to find someone younger than her, and her small hanger space means she'll have space for a small family, but don't get too ambitious!."
     },
     kara: {
         id: 'kara',
         image: '/assets/images/Kara result.jpg',
         score: 0,
-        name: 'BPK Nikolayev',
+        name: 'VMF Nikolayev',
         description: "Graceful yet formidable, this Kara-class cruiser is the jack of all trades in the warship dating scene. At 8,200 tons and 560 feet long, her size and length aren't particularly noteworthy, but her 34 knot top speed and single hanger means she can start a family and keep it going through all of life's twists and turns. Like the gorgeous cashier at your local supermarket, she might not look like she'll get into hot water, but her array of weapons, both offensive and defensive, might surprise you! First built in 1971 for the Soviet Navy, she's just the right age for anyone who doesn't want someone too inexperienced or too old to be fun."
     },
     kashin: {
         id: 'kashin',
         image: '/assets/images/Kashin result.jpg',
         score: 0,
-        name: 'BPK Otvazhny',
+        name: 'VMF Otvazhny',
         description: "This Soviet Kashin-class destroyer is ready for an adventure! First built in 1962, she's been around the block a few times, and isn't here to play games. At 470 feet but only 3,400 tons, she's perfect if you're looking for someone tall and skinny! At 34 knots, she knows where she wants to go in life, and there's no room for kids in a relationship with her. Otherwise, she'll mostly keep to herself, but soon you'll notice how beautiful she is and just how dependable she can be, even if she's quietly supporting her friends and family in the background. A cute little ship that you can always count on, what's not to love?"
     },
     sovremenny: {
         id: 'sovremenny',
         image: '/assets/images/Sovremenny result.jpg',
         score: 0,
-        name: 'EM Besstrashny',
+        name: 'VMF Besstrashny',
         description: "Besstrashny means fearless, and let me tell you, this maverick has no fear! One of the Soviet Sovremenny-class destroyers, this young thing is coming out swinging, and good luck if you get in her way! At *only* 6,600 tons and just over 500 feet long, she might seem unremarkable, but her deadly Sunburn anti-ship missiles would make even a Kirov or Ticonderoga quake in their stern! Add onto that an instinctive ability to defend herself thanks to a top-of-the-line missile system and a top speed of 32 knots, and you've found a partner who can punch well above her weight. Combined with her flattering twin 5-inch guns and a style like she models for Calvin Klein on the side, she will sweep you off your feet from the moment you are blessed enough to lay eyes on her. First built in 1980, she has plenty of fight still in her, too."
     },
     iowa: {
@@ -156,14 +156,14 @@ const ships = { // stores all data for ships, including name, image, and descrip
         id: 'kilo',
         image: '/assets/images/Kilo result.jpg',
         score: 0,
-        name: 'B-401',
+        name: 'VMF B-401',
         description: "One of the many Kilo-class submarines, B-401 is a fine example of Soviet and Russian engineering. First built in 1980, she's just now entering the wider world, and is ready to draw your attention. In the right circumstances, she can be the life of the party, even if she might need help getting out of sticky situations. At 2,300 tons and 240 feet long, she'll be literally looking up to you at all times, and her unique teardrop hull might be more curious than flattering. With the older diesel-electric engines, she might be the sneakiest person around, although with a speed of only 20 knots, don't expect her to dream too big when it comes to setting life goals together. Being a submarine, there isn't much room at all, much less for a family, but when it comes to stealth, you have the right ship."
     },
     alfa: {
         id: 'alfa',
         image: '/assets/images/Alfa result.jpg',
         score: 0,
-        name: 'K-64',
+        name: 'VMF K-64',
         description: "One of the seven Soviet Alfa-class submarines, this ship really is not like the other ships! Her experimental titanium hull, efficiently and aesthetically streamlined, gives her a top speed of around 42 knots, making her a thoroughbred of the sea, meaning you can get to everything you would want to do. She has a powerful liquid-metal reactor that enables her to leave everyone else in the dust. At 2,300 tons and 260 feet long, she's a little on the smaller side, but that makes her even more determined to reach her goals. She definitely has the presence to get people's attention when she wants it, but is a little more sneaky when it comes to dealing with situations. Built in 1971, she has the perfect balance of experience and energy, too, so whatever you're doing, you'll quit before she does. She's has no time for BS and is out to make her mark on the world's oceans."
     },
     han: {
@@ -184,7 +184,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         id: 'osa',
         image: '/assets/images/Osa result.jpg',
         score: 0,
-        name: 'R-118',
+        name: 'VMF R-118',
         description: "One of the MANY Soviet Osa-class missile boats (and by many, I mean, like, over 400), R-118 isn't 'like the other ships'. The fact that she's slightly larger than your average football in length (130 feet long) and displacement (210 tons) means that she has a lot to prove! But trust me, don't try provoking her. She might be small, but at 38 knots, she's fast, and if you rub her the wrong way, she and dozens of her look-alike siblings will brew up a storm with their cloud of anti-ship missiles. She won't do much to defend herself though, probably just glare at you, menacingly. First built in 1960, she's probably old enough to learn that that's the best way to get her point across. This Soviet menace might look like a carbon copy of all the quirky ships around, but she still has some charm to her that you'll grow to love."
     },
     aliya: {
