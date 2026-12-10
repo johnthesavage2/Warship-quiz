@@ -4,35 +4,69 @@ html {
 }
 
 body {
-    margin: 0 auto;
+    display: grid;
+    margin: 0;
+    grid-template: repeat(3, 1fr) / 10% 1fr 10%;
+    gap: 0.25rem;
+
 }
 
 header {
     text-align: center;
+    grid-area: 1 / 2 / 2 / 3;
+}
+
+main {
+    grid-area: 2 / 2 / 3 / 3;
+    z-index: 2;
+}
+
+#quiz-container p {
+    font-size: 1.125rem;
+}
+
+#margin1 {
+    grid-area: 1 / 1 / 4 / 2;
+}
+
+#margin2 {
+    grid-area: 1 / 3 / 4 / 4;
+}
+
+#margin1, #margin2 {
+    background-image: url("../images/hearts\ background.jpg")
+}
+
+.question, form {
+    display: flex;
+    flex-direction: column;
 }
 
 .question {
     margin: 0.25rem auto;
     padding: 0.5rem;
-    display: flex;
-    flex-direction: column;
     text-align: start;
 }
 
-.question button {
-    font-size: 15px;
-    margin: 0.1rem auto 0.1rem 0;
+input {
+    margin: 0 0.5rem;
 }
 
-form {
-    display: flex;
-    flex-direction: column;
+form label {
+    padding: 0.125rem;
+    font-size: 1.125rem;
 }
 
 #start-btn, #submit-btn {
     font-size: 1.25rem;
     padding: 0.4rem 0.75rem;
-    margin: 0 25%;
+    margin: 0.5rem 25%;
+}
+
+#reveal-btn, #restart-btn {
+    font-size: 1.125rem;
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem;
 }
 
 .hidden {

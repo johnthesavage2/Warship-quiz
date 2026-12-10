@@ -16,6 +16,7 @@ const quizContainer = document.getElementById('quiz-container');
 const resultImage = document.getElementById('result-image');
 const resultName = document.getElementById('result-name');
 const resultDescription = document.getElementById('result-description');
+const header = document.getElementById('header');
 let i = 0;
 let choice = '';
 const ships = { // stores all data for ships, including name, image, and description if it wins the quiz
@@ -329,6 +330,7 @@ const questions = [
 const startQuiz = () => {
     quizContainer.classList.add('hidden');
     quiz.classList.remove('hidden');
+    header.classList.add('hidden');
 }
 
 const getQuestion = () => { // grabs the question and responses and ends quiz if submitAnswer has looped through all questions
@@ -426,5 +428,6 @@ revealBtn.addEventListener('click', () => {
 restartBtn.addEventListener('click', () => { // resets the quiz and empties the answeredQuestions array
     winningShip.classList.add('hidden');
     quizContainer.classList.remove('hidden');
+    header.classList.remove('hidden');
     answeredQuestions = [];
 })
