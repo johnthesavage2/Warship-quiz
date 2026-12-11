@@ -39,7 +39,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Kiev result.jpg',
         score: 0,
         name: 'VMF Kiev',
-        description: "The first Kiev-class aircraft carrier, although she and her Russian friends will tell you she's a 'large aviation cruiser' (sure, whatever). Equipped with helicopters and light aircraft, she's great at digging up the tea on others, and she has plenty of ways to defend herself if that gets her into trouble. Built in 1975, she's a young and energetic ship, even if her modest aircraft means she won't easily engage in a fight. She can hold up to 30 aircraft, making her ideal to start your own little traditional Russian family. At 45,000 tons and 900 feet long, she's perfect for someone who wants a little more to hold onto, and her speed of 32 knots means she can both get shit done while also enjoying the little things in life."
+        description: "The first Kiev-class aircraft carrier, although she and her Russian friends will tell you she's a 'large aviation cruiser' (sure, whatever). Equipped with helicopters and light aircraft, she's great at digging up the tea on others, and she has plenty of ways to defend itself if that gets her into trouble. Built in 1975, she's a young and energetic ship, even if her modest aircraft means she won't easily engage in a fight. She can hold up to 30 aircraft, making her ideal to start your own little traditional Russian family. At 45,000 tons and 900 feet long, she's perfect for someone who wants a little more to hold onto, and her speed of 32 knots means she can both get shit done while also enjoying the little things in life."
     },
     moskva: {
         id: 'moskva',
@@ -67,28 +67,28 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Kara result.jpg',
         score: 0,
         name: 'VMF Nikolayev',
-        description: "Graceful yet formidable, this Kara-class cruiser is the jack of all trades in the warship dating scene. At 8,200 tons and 560 feet long, her size and length aren't particularly noteworthy, but her 34 knot top speed and single hanger means she can start a family and keep it going through all of life's twists and turns. Like the gorgeous cashier at your local supermarket, she might not look like she'll get into hot water, but her array of weapons, both offensive and defensive, might surprise you! First built in 1971 for the Soviet Navy, she's just the right age for anyone who doesn't want someone too inexperienced or too old to be fun."
+        description: "Graceful yet dangerous, this Kara-class cruiser is the jack of all trades in the warship dating scene. At 8,200 tons and 560 feet long, her size and length aren't particularly noteworthy, but her 34 knot top speed and single hanger means she can start a family and keep it going through all of life's twists and turns. Like the gorgeous cashier at your local supermarket, she might not look like she'll get into hot water, but her array of weapons, both offensive and defensive, might surprise you! First built in 1971 for the Soviet Navy, she's just the right age for anyone who doesn't want someone too inexperienced or too old to be fun."
     },
     kashin: {
         id: 'kashin',
         image: '/assets/images/Kashin result.jpg',
         score: 0,
         name: 'VMF Otvazhny',
-        description: "This Soviet Kashin-class destroyer is ready for an adventure! First built in 1962, she's been around the block a few times, and isn't here to play games. At 470 feet but only 3,400 tons, she's perfect if you're looking for someone tall and skinny! At 34 knots, she knows where she wants to go in life, and there's no room for kids in a relationship with her. Otherwise, she'll mostly keep to herself, but soon you'll notice how beautiful she is and just how dependable she can be, even if she's quietly supporting her friends and family in the background. A cute little ship that you can always count on, what's not to love?"
+        description: "This Soviet Kashin-class destroyer is ready for an adventure! First built in 1962, she's been around the block a few times, and isn't here to play games. At 470 feet but only 3,400 tons, she's perfect if you're looking for someone tall and skinny! At 34 knots, she knows where she wants to go in life, and there's no room for kids in a relationship with her. Otherwise, she'll mostly keep to itself, but soon you'll notice how beautiful she is and just how dependable she can be, even if she's quietly supporting her friends and family in the background. A cute little ship that you can always count on, what's not to love?"
     },
     sovremenny: {
         id: 'sovremenny',
         image: '/assets/images/Sovremenny result.jpg',
         score: 0,
         name: 'VMF Besstrashny',
-        description: "Besstrashny means fearless, and let me tell you, this maverick has no fear! One of the Soviet Sovremenny-class destroyers, this young thing is coming out swinging, and good luck if you get in her way! At *only* 6,600 tons and just over 500 feet long, she might seem unremarkable, but her deadly Sunburn anti-ship missiles would make even a Kirov or Ticonderoga quake in their stern! Add onto that an instinctive ability to defend herself thanks to a top-of-the-line missile system and a top speed of 32 knots, and you've found a partner who can punch well above her weight. Combined with her flattering twin 5-inch guns and a style like she models for Calvin Klein on the side, she will sweep you off your feet from the moment you are blessed enough to lay eyes on her. First built in 1980, she has plenty of fight still in her, too."
+        description: "Besstrashny means fearless, and let me tell you, this maverick has no fear! One of the Soviet Sovremenny-class destroyers, this young thing is coming out swinging, and good luck if you get in her way! At *only* 6,600 tons and just over 500 feet long, she might seem unremarkable, but her deadly Sunburn anti-ship missiles would make even a Kirov or Ticonderoga quake in their stern! Add onto that an instinctive ability to defend itself thanks to a top-of-the-line missile system and a top speed of 32 knots, and you've found a partner who can punch well above her weight. Combined with her flattering twin 5-inch gun turrets and a style like she models on the side, she will sweep you off your feet from the moment you are blessed enough to lay eyes on her. First built in 1980, she has plenty of fight still in her, too."
     },
     iowa: {
         id: 'iowa',
         image: '/assets/images/Iowa result.jpg',
         score: 0,
         name: 'USS Iowa',
-        description: "When you hear 'battleship', you think of Iowa! The first Iowa-class battleship, Iowa is as old-school as can be! First built in 1943, she was considered old when most Cold War warships hadn't even been designed. At 890 feet long and displacing 48,000 tons, calling her a big ship would be an understatement, and her 16-inch guns make a statement both on the streets and in the sheets. Like a true American, she lives a fast life, with no room for a big family, and her upgrades in the 1980s made her quite formidable and ready to get a party started, although she might need help defending herself. While a relic of an older time that has been lost to history, her age and power are still as reliable as when she first ripped apart Japanese ships in World War 2."
+        description: "When you hear 'battleship', you think of Iowa! The first Iowa-class battleship, Iowa is as old-school as can be! First built in 1943, she was considered old when most Cold War warships hadn't even been designed. At 890 feet long and displacing 48,000 tons, calling her a big ship would be an understatement, and her 16-inch guns make a statement both on the streets and in the sheets. Like a true American, she lives a fast life, with no room for a big family, and her upgrades in the 1980s made her quite formidable and ready to get a party started, although she might need help defending itself. While a relic of an older time that has been lost to history, her age and power are still as reliable as when she first ripped apart Japanese ships in World War 2."
     },
     ticonderoga: {
         id: 'ticonderoga',
@@ -116,7 +116,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Adams result.jpg',
         score: 0,
         name: 'USS Charles F. Adams',
-        description: "This US Adams-class destroyer is not to be underestimated. While not as intimidating as some other warships, she knows how to defend herself, and it's a mistake to tangle with her unnecessarily. At only 3,200 tons and 430 feet long, she's on the smaller side, but her speed of 33 knots means she's ready to get shit done! She's a little on the shy side, but still ready to deal with any BS that comes her way. With a very balanced design, she's sure to catch your eye, and she's a bit of a lone ranger without any space for helicopters. First built in 1960, she's old enough to see through all the inauthenticity around her, and is the type to get something right the first time and continue on."
+        description: "This US Adams-class destroyer is not to be underestimated. While not as intimidating as some other warships, she knows how to defend itself, and it's a mistake to tangle with her unnecessarily. At only 3,200 tons and 430 feet long, she's on the smaller side, but her speed of 33 knots means she's ready to get shit done! She's a little on the shy side, but still ready to deal with any BS that comes her way. With a very balanced design, she's sure to catch your eye, and she's a bit of a lone ranger without any space for helicopters. First built in 1960, she's old enough to see through all the inauthenticity around her, and is the type to get something right the first time and continue on."
     },
     knox: {
         id: 'knox',
@@ -130,7 +130,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Haruna result.jpg',
         score: 0,
         name: 'JS Haruna',
-        description: "One of the two Japanese Haruna-class, she'll tell you she's a 'helicopter destroyer', but she's probably just saying that to exploit some kind of legal loophole. Dedicated to carrying up to three helicopters, she's very much willing to start a big family if that's what you're looking for, although her imposing superstructure means she might not win many beauty contests. She's probably the kind of ship who's going to hide from the spotlight as much as possible, and she's more likely to de-escalate a situation rather than escalate it. At 5,000 tons and 500 feet long, she's perfectly normal, and clocking in at 31 knots, is ready to take life as it comes while still finding time to value friends and family. Be sure to find the best sushi spots around, though!"
+        description: "One of the two Japanese Haruna-class, she'll tell you she's a 'helicopter destroyer', but she's probably just saying that to exploit some kind of legal loophole. Dedicated to carrying up to three helicopters, she's very much willing to start a big family if that's what you're looking for, although her imposing superstructure means she probably won't win many beauty contests. She's likely the kind of ship who's going to hide from the spotlight as much as possible, and she's more likely to de-escalate a situation rather than escalate it. At 5,000 tons and 500 feet long, she's perfectly normal, and clocking in at 31 knots, is ready to take life as it comes while still finding time to value friends and family. Be sure to find the best sushi spots around, though!"
     },
     tachikaze: {
         id: 'tachikaze',
@@ -144,7 +144,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Luda result.jpg',
         score: 0,
         name: 'PLAN Nanjing',
-        description: "One of the many Luda-class destroyers of the People's Liberation Army Navy (And yes that is the name of the Chinese Navy), it might be easy to mix her up with one of her many siblings and half-siblings. Big mistake! She's well armed with the best of, well, 1950's missile technology, but that can still ruin your day if you're not careful! Her manual air-defense artillery is old by most standards, but with a speed of 38 knots, she can at least get out of trouble and move on to the next big thing quickly! She's not the type at all to stop and smell the roses, so you best be ready! She's only 430 feet long and displaces about 3,600 tons, so she's perfect to be the little spoon, if you can get her to relax for five minutes. Very unique, she has her charm once you get a good look at her. Don't expect a large family though, since her lack of a hanger and fast pace means she has much bigger goals to aim for."
+        description: "One of the many Luda-class destroyers of the People's Liberation Army Navy (And yes that is the name of the Chinese Navy), it might be easy to mix her up with one of her many siblings and half-siblings. Big mistake! She's well armed with the best of, well, 1950's missile technology, but that can still ruin your day if you're not careful! Her archaic air-defense artillery is barely better than thrown rocks and angry words, but with a speed of 38 knots, she can at least get out of trouble and move on to the next big thing quickly! She's not the type at all to stop and smell the roses, so you best be ready! She's only 430 feet long and displaces about 3,600 tons, so she's perfect to be the little spoon, if you can get her to relax for five minutes. Very unique, she has her charm once you get a good look at her. Don't expect a large family though, since her lack of a hanger and fast pace means she has much bigger goals to aim for."
     },
     la: {
         id: 'la',
@@ -165,14 +165,14 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Alfa result.jpg',
         score: 0,
         name: 'VMF K-64',
-        description: "One of the seven Soviet Alfa-class submarines, this ship really is not like the other ships! Her experimental titanium hull, efficiently and aesthetically streamlined, gives her a top speed of around 42 knots, making her a thoroughbred of the sea, meaning you can get to everything you would want to do. She has a powerful liquid-metal reactor that enables her to leave everyone else in the dust. At 2,300 tons and 260 feet long, she's a little on the smaller side, but that makes her even more determined to reach her goals. She definitely has the presence to get people's attention when she wants it, but is a little more sneaky when it comes to dealing with situations. Built in 1971, she has the perfect balance of experience and energy, too, so whatever you're doing, you'll quit before she does. She's has no time for BS and is out to make her mark on the world's oceans."
+        description: "One of the seven Soviet Alfa-class submarines, this ship really is not like the other ships! Her experimental titanium hull, efficiently and aesthetically streamlined, gives her a top speed of around 42 knots, making her a thoroughbred of the sea, meaning you can get to everything you would want to do together. She has a powerful liquid-metal reactor that enables her to leave everyone else in the dust. At 2,300 tons and 260 feet long, she's a little on the smaller side, but that makes her even more determined to reach her goals. She definitely has the presence to get people's attention when she wants it, but is a little more sneaky when it comes to dealing with situations. Built in 1971, she has the perfect balance of experience and energy, too, so whatever you're doing, you'll quit before she does. She's has no time for BS and is out to make her mark on the world's oceans."
     },
     han: {
         id: 'han',
         image: '/assets/images/Han result.jpg',
         score: 0,
         name: 'PLAN 404',
-        description: "One of the Han-class submarines of the PLAN (People's Liberation Army Navy) aka Chinese Navy, PLAN 404 is modest, but is not to be underestimated! Plenty hefty at 5,600 tons, and small and sweet at only 350 feet long, these were the first nuclear-powered submarines produced in Asia. Given their first-generation status, they don't attract much attention to themselves, and prefer indirect solutions to problems rather than a direct confrontation. Despite being nuclear-powered, they only manage a speed of 25 knots, which means they prefer to stop and enjoy the little things in life compared to making waves and being seen. I mean, of course they wouldn't want to be seen, since they're submarines. Built in 1974, they still have plenty of life in them, but don't expect a huge family or anything with them. And be careful, they have a tendency to weirdly follow strangers around, so be on your guard!"
+        description: "One of the Han-class submarines of the PLAN (People's Liberation Army Navy) aka Chinese Navy, PLAN 404 is modest, but is not to be underestimated! Plenty hefty at 5,600 tons, and small and sweet at only 350 feet long, these were the first nuclear-powered submarines produced in Asia. Given their first-generation status, they don't attract much attention to themselves, and prefer indirect solutions to problems rather than a direct confrontation. Despite being nuclear-powered, they only manage a speed of 25 knots, which means they prefer to stop and enjoy the little things in life compared to making waves (no pun intended) and being seen. I mean, of course they wouldn't want to be seen, since they're submarines. Built in 1974, they still have plenty of life in them, but don't expect a huge family or anything with them. And be careful, they have a strange tendency to follow strangers around, so keep an eye on her!"
     },
     yushio: {
         id: 'yushio',
@@ -186,7 +186,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Osa result.jpg',
         score: 0,
         name: 'VMF R-118',
-        description: "One of the MANY Soviet Osa-class missile boats (and by many, I mean, like, over 400), R-118 isn't 'like the other ships'. The fact that she's slightly larger than your average football in length (130 feet long) and displacement (210 tons) means that she has a lot to prove! But trust me, don't try provoking her. She might be small, but at 38 knots, she's fast, and if you rub her the wrong way, she and dozens of her look-alike siblings will brew up a storm with their cloud of anti-ship missiles. She won't do much to defend herself though, probably just glare at you, menacingly. First built in 1960, she's probably old enough to learn that that's the best way to get her point across. This Soviet menace might look like a carbon copy of all the quirky ships around, but she still has some charm to her that you'll grow to love."
+        description: "One of the MANY Soviet Osa-class missile boats (and by many, I mean, like, over 400), R-118 isn't 'like the other ships'. The fact that she's slightly larger than your average football in length (130 feet long) and displacement (210 tons) means that she has a lot to prove! But trust me, don't try provoking her. She might be small, but at 38 knots, she's fast, and if you rub her the wrong way, she and dozens of her look-alike siblings will brew up a storm with their cloud of anti-ship missiles. She won't do much to defend itself though, probably just glare at you, menacingly. First built in 1960, she's probably old enough to learn that that's the best way to get her point across. This Soviet menace might look like a carbon copy of all the quirky ships around, but she still has some charm to her that you'll grow to love."
     },
     aliya: {
         id: 'aliya',
@@ -200,7 +200,7 @@ const ships = { // stores all data for ships, including name, image, and descrip
         image: '/assets/images/Alvand result.jpg',
         score: 0,
         name: 'IRIS Alvand',
-        description: "One of the four Alvand-class frigates of the Iranian Navy, IRIS Alvand isn't one to be making a scene. At 1,100 tons and 310 feet long, she's itty bitty, and her personality also isn't one that will grab your attention at first sight. She'll happily talk for hours about her niche interests, although she'll deny it if you bring it up in a large group. With a speed of up to 39 knots, but more commonly cruising around at 17, she's also a bit of a  contradiction, either wanting everything done now or happily spending hours at home, quietly watching the world move around her. Built in 1971, she's a perfect balance of experience and youth, and her home waters of the Persian Gulf has shown her plenty of excitement. Buckle up, though, since Fate might have more serious plans for her."
+        description: "One of the four Alvand-class frigates of the Iranian Navy, IRIS Alvand isn't one to be making a scene. At 1,100 tons and 310 feet long, she's itty bitty, and her personality also isn't one that will grab your attention at first sight. She'll happily talk for hours about her niche interests, although she'll deny it if you bring it up in a large group. With a speed of up to 39 knots, but more commonly cruising around at 17, she's also a bit of a contradiction, either wanting everything done now or happily spending hours at home, quietly watching the world move around her. Built in 1971, she's a perfect balance of experience and youth, and her home waters of the Persian Gulf has shown her plenty of excitement. Buckle up, though, since Fate might have more serious plans for her."
     },
     invincible: {
         id: 'invincible',
@@ -239,7 +239,7 @@ const questions = [
     },
     {
         id: 'size',
-        text: 'What size would you want your partner to be?',
+        text: 'What size preference do you have for your partner?',
         answers: [
             {text: 'A twig', scores: [{shipId: ships.osa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}]},
             {text: 'A large branch?', scores: [{shipId: ships.kilo.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
@@ -276,7 +276,7 @@ const questions = [
         answers: [
             {text: 'Fisticuffs, pepper spray, hand grenade, the works', scores: [{shipId: ships.kirov.id, amount: 1}, {shipId: ships.ticonderoga.id, amount: 1}]},
             {text: 'Slaps their ass back, then squares up', scores: [{shipId: ships.slava.id, amount: 1}, {shipId: ships.sovremenny.id, amount: 1}, {shipId: ships.longbeach.id, amount: 1}]},
-            {text: 'Throws them a dirty look; "What the hell, dude?"', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
+            {text: 'Throws them a stern look; "What the hell, dude?"', scores: [{shipId: ships.nimitz.id, amount: 1}, {shipId: ships.kiev.id, amount: 1}, {shipId: ships.kara.id, amount: 1}, {shipId: ships.kashin.id, amount: 1}, {shipId: ships.tachikaze.id, amount: 1}, {shipId: ships.adams.id, amount: 1}, {shipId: ships.sheffield.id, amount: 1}]},
             {text: '"Are you ok? Lets get out of here."', scores: [{shipId: ships.forrestal.id, amount: 1}, {shipId: ships.moskva.id, amount: 1}, {shipId: ships.haruna.id, amount: 1}, {shipId: ships.spruance.id, amount: 1}, {shipId: ships.knox.id, amount: 1}, {shipId: ships.iowa.id, amount: 1}, {shipId: ships.aliya.id, amount: 1}, {shipId: ships.alvand.id, amount: 1}, {shipId: ships.osa.id, amount: 1}, {shipId: ships.luda.id, amount: 1}, {shipId: ships.invincible.id, amount: 1}]},
             {text: 'Follows them, finds their car, slashes their tires', scores: [{shipId: ships.la.id, amount: 1}, {shipId: ships.kilo.id, amount: 1}, {shipId: ships.alfa.id, amount: 1}, {shipId: ships.yushio.id, amount: 1}, {shipId: ships.han.id, amount: 1}, {shipId: ships.churchill.id, amount: 1}]}
         ]
@@ -364,8 +364,8 @@ const submitAnswer = () => { // loops through the questions and pushes the quest
         alert('Please select an answer before submitting.');
     }
 }
-let resultsArray = []; // accumulator that hold the scores for the ships, and then totals them to determine the scores
-const result = () => answeredQuestions.reduce((scores, answer) => {
+let resultsArray = []; 
+const result = () => answeredQuestions.reduce((scores, answer) => { // accumulator that hold the scores for the ships, and then totals them to determine the scores
     answer.answers.scores.forEach(score => {
         scores[score.shipId] = (scores[score.shipId] || 0) + score.amount;
     });
