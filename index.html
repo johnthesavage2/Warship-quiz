@@ -7,6 +7,9 @@
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <link rel="stylesheet" href="./assets/CSS/style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
     </head>
     <body>
         <script src="./assets/JS/script.js" async defer></script>
@@ -16,14 +19,14 @@
                 <h2>Which Cold War-era warship is your soul mate?</h2>
             </header>
             <div id="quiz-container">
-                <p>Have you ever wondered which finely-crafted naval weapon of war is your soul mate? No? Pffft, of course you have, don't be ridiculous.</p>
-                <p>Anyway, now you don't have to! Merely answer these objective and totally-not-loaded questions and let's discover which floating brick has the
+                <p>Have you ever wondered which finely-crafted naval weapon of war is meant for you? No? Pffft, of course you have, don't be ridiculous.</p>
+                <p>Anyway, now you don't have to! Merely answer these objective and totally-not-loaded questions and let's discover which floating brick holds the
                     key to your heart!</p>
                 <button type="submit" id="start-btn">Start</button>
             </div>
             <div id="quiz" class="hidden">
                 <h3 id="question"></h3>
-                <form id="answers">
+                <form id="answers" method="get" action="./assets/JS/script.js">
                     <label><input type="radio" name="answer" value="A"><span id="answerA">A</span></label>
                     <label><input type="radio" name="answer" value="B"><span id="answerB">B</span></label>
                     <label><input type="radio" name="answer" value="C"><span id="answerC">C</span></label>
@@ -34,7 +37,7 @@
                 </form>
             </div>
             <div id="winning-ship" class="hidden">
-                <h2>After careful analysis of your <strong>"unique"</strong> responses, our top scientists, sourced 
+                <h2>After careful analysis of your <strong>"unique"</strong> responses, our award-winning scientists, sourced 
                     from only our best free-range asylums, have found the warship that is meant for you! Are you ready?</h2>
                 <button type="submit" id="reveal-btn">Absolutely I am!</button>
                 <button type="submit" id="restart-btn">Wait, let me try again!</button>
@@ -44,7 +47,7 @@
                 <img id="result-image" src="" alt="Winning ship image">
                 <h3 id="result-name"></h3>
                 <p id="result-description"></p>
-                <button type="submit" id="restart-btn">Take me home (country roads)</button>
+                <button type="submit" id="result-restart-btn">Take me home (country roads)</button>
             </div>
         </main>
     </body>
