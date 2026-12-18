@@ -35,6 +35,11 @@ main {
     flex-direction: column;
 }
 
+#thanks {
+    font-size: 0.75rem;
+    padding-top: 4rem;
+}
+
 .question {
     margin: 0.25rem auto;
     padding: 0.5rem;
@@ -55,7 +60,7 @@ main {
 
 h1 {
     font-family: 'Tangerine', cursive;
-    font-size: 3rem;
+    font-size: 4rem;
     font-weight: bold;
 }
 
